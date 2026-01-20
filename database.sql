@@ -1,0 +1,6 @@
+CREATE TABLE produits (
+    id INT(11) NOT NULL AUTO_INCREMENT,
+    nom VARCHAR(255) NOT NULL,
+    quantite INT(11) NOT NULL,
+    PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
