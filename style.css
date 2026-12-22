@@ -1,0 +1,477 @@
+:root {
+    --papier: #efe9dc;
+    --papier-clair: #f8f4ea;
+    --encre: #151813;
+    --encre-douce: #4a4d44;
+    --filet: rgba(21, 24, 19, 0.22);
+    --accent: #e4572e;
+    --display: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: var(--papier);
+    background-image: radial-gradient(rgba(21, 24, 19, 0.06) 1px, transparent 1px);
+    background-size: 18px 18px;
+    color: var(--encre);
+    font-family: var(--display);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+p {
+    margin: 0;
+}
+
+:focus-visible {
+    outline: 2px solid var(--encre);
+    outline-offset: 3px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.page {
+    display: flex;
+    flex-direction: column;
+    width: min(100% - 2.5rem, 1100px);
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: clamp(1.2rem, 3vw, 2.2rem) 0 1.4rem;
+}
+
+.page-etroite {
+    width: min(100% - 2.5rem, 680px);
+}
+
+/* ---------- En-tête ---------- */
+
+.marque {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--encre);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.titre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-top: clamp(1.4rem, 3vw, 2.2rem);
+}
+
+h1 {
+    font-weight: 800;
+    font-size: clamp(3rem, 9vw, 6.2rem);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+}
+
+.chapo {
+    max-width: 34rem;
+    margin-top: 1.2rem;
+    font-size: 1.08rem;
+    color: var(--encre-douce);
+}
+
+/* ---------- Boutons et liens ---------- */
+
+.bouton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.15rem;
+    border: 2px solid var(--encre);
+    border-radius: 0;
+    background: var(--accent);
+    box-shadow: 5px 5px 0 var(--encre);
+    color: var(--encre);
+    font-family: var(--display);
+    font-size: 0.98rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.bouton span {
+    font-family: var(--mono);
+    font-weight: 600;
+}
+
+.bouton:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--encre);
+}
+
+.bouton:active {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 var(--encre);
+}
+
+.lien {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--encre);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+.lien:hover {
+    text-decoration-color: var(--encre);
+}
+
+/* ---------- Messages ---------- */
+
+.message,
+.erreurs {
+    margin-top: 1.6rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--encre);
+    border-left: 5px solid var(--accent);
+    background: var(--papier-clair);
+    font-family: var(--mono);
+    font-size: 0.84rem;
+}
+
+.erreurs {
+    border-color: var(--accent);
+    border-left-width: 5px;
+}
+
+.erreurs p + p {
+    margin-top: 0.3rem;
+}
+
+/* ---------- Résumé ---------- */
+
+.resume {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: clamp(1.8rem, 4vw, 3rem);
+    border-top: 1px solid var(--encre);
+    border-bottom: 1px solid var(--encre);
+}
+
+.resume-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.9rem 0.9rem 1rem;
+    border-left: 1px solid var(--filet);
+}
+
+.resume-item:first-child {
+    padding-left: 0;
+    border-left: none;
+}
+
+.resume-label {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--encre-douce);
+}
+
+.resume-item strong {
+    font-family: var(--mono);
+    font-weight: 500;
+    font-size: clamp(1.5rem, 3.4vw, 2.3rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.resume-item.is-alerte strong {
+    color: var(--accent);
+}
+
+/* ---------- Registre ---------- */
+
+.registre {
+    width: 100%;
+    margin-top: 0.5rem;
+    border-collapse: collapse;
+}
+
+.registre th {
+    padding: 0.9rem 0.75rem;
+    border-bottom: 2px solid var(--encre);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-align: left;
+    text-transform: uppercase;
+    color: var(--encre-douce);
+}
+
+.registre td {
+    padding: 1.05rem 0.75rem;
+    border-bottom: 1px solid var(--filet);
+    vertical-align: middle;
+}
+
+.registre th:first-child,
+.registre td:first-child {
+    padding-left: 0;
+}
+
+.registre th:last-child,
+.registre td:last-child {
+    padding-right: 0;
+}
+
+.registre tbody tr {
+    transition: background 0.15s ease;
+}
+
+.registre tbody tr:hover {
+    background: var(--papier-clair);
+}
+
+.col-num {
+    width: 4rem;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--encre-douce);
+}
+
+.col-nom {
+    font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.col-qte {
+    width: 9rem;
+    font-family: var(--mono);
+    font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+.col-etat {
+    width: 11rem;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.55rem;
+    border: 1px solid var(--encre);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.badge::before {
+    content: '';
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.badge-ok {
+    color: var(--encre);
+}
+
+.badge-faible {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.badge-rupture {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--encre);
+}
+
+.vide {
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--filet);
+}
+
+.vide p {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+/* ---------- Formulaire ---------- */
+
+.fiche {
+    display: grid;
+    gap: 1.3rem;
+    margin-top: clamp(1.8rem, 4vw, 2.6rem);
+    padding: clamp(1.3rem, 3vw, 2rem);
+    border: 2px solid var(--encre);
+    background: var(--papier-clair);
+    box-shadow: 8px 8px 0 var(--encre);
+}
+
+.champ {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.champ label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.champ input {
+    width: 100%;
+    padding: 0.55rem 0;
+    border: none;
+    border-bottom: 2px solid var(--encre);
+    border-radius: 0;
+    background: transparent;
+    color: var(--encre);
+    font-family: var(--display);
+    font-size: 1.15rem;
+    font-weight: 500;
+}
+
+.champ input::placeholder {
+    color: rgba(21, 24, 19, 0.35);
+}
+
+.champ input:focus {
+    border-bottom-color: var(--accent);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.2rem;
+    margin-top: 0.4rem;
+}
+
+/* ---------- Pied de page ---------- */
+
+.pied {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    margin-top: auto;
+    padding-top: 2rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--encre-douce);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 720px) {
+    .resume {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .resume-item:nth-child(3) {
+        padding-left: 0;
+        border-left: none;
+    }
+
+    .resume-item:nth-child(3),
+    .resume-item:nth-child(4) {
+        border-top: 1px solid var(--filet);
+    }
+}
+
+@media (max-width: 640px) {
+    .registre thead {
+        display: none;
+    }
+
+    .registre,
+    .registre tbody,
+    .registre tr,
+    .registre td {
+        display: block;
+        width: 100%;
+    }
+
+    .registre tbody tr {
+        padding: 0.9rem 0;
+        border-bottom: 1px solid var(--encre);
+    }
+
+    .registre tbody tr:hover {
+        background: transparent;
+    }
+
+    .registre td,
+    .registre td:first-child,
+    .registre td:last-child {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.22rem 0;
+        border: none;
+        text-align: right;
+    }
+
+    .registre td::before {
+        content: attr(data-label);
+        font-family: var(--mono);
+        font-size: 0.64rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--encre-douce);
+        text-align: left;
+    }
+
+    .col-num {
+        font-size: 0.72rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+    }
+}
