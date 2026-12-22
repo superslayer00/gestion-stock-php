@@ -35,20 +35,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Ajouter un produit à l’inventaire : nom et quantité.">
     <title>Ajouter un produit — Gestion de stock</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="page page-etroite">
-        <header class="entete">
-            <p class="marque"><span>Gestion de stock</span><span>Fiche produit</span></p>
-            <div class="titre">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <span class="topbar-nom">Gestion de stock</span>
+            <span class="topbar-meta">Fiche produit</span>
+        </div>
+    </header>
+
+    <main class="page page-etroite">
+        <div class="page-head">
+            <div>
                 <h1>Nouveau produit</h1>
+                <p class="chapo">Un nom, une quantité. Le produit apparaît ensuite dans l’inventaire.</p>
             </div>
-            <p class="chapo">Un nom, une quantité. Le produit apparaît ensuite dans l’inventaire.</p>
-        </header>
+        </div>
 
         <?php if ($erreurs !== []): ?>
             <div class="erreurs" role="alert">
@@ -70,15 +73,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
 
             <div class="actions">
-                <button class="bouton" type="submit">Enregistrer le produit <span aria-hidden="true">+</span></button>
+                <button class="bouton" type="submit">Enregistrer le produit</button>
                 <a class="lien" href="index.php">Retour à l’inventaire</a>
             </div>
         </form>
+    </main>
 
-        <footer class="pied">
-            <span>Projet personnel</span>
-            <span>PHP &amp; MySQL</span>
-        </footer>
-    </div>
+    <footer class="pied">
+        <span>Projet personnel</span>
+        <span>PHP &amp; MySQL</span>
+    </footer>
 </body>
 </html>

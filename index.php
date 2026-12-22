@@ -38,21 +38,24 @@ $ajoute = isset($_GET['ajoute']);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Inventaire simple : lister des produits, suivre les quantités et en ajouter.">
     <title>Inventaire — Gestion de stock</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="page">
-        <header class="entete">
-            <p class="marque"><span>Gestion de stock</span><span>MySQL / PHP</span></p>
-            <div class="titre">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <span class="topbar-nom">Gestion de stock</span>
+            <span class="topbar-meta">PHP / MySQL</span>
+        </div>
+    </header>
+
+    <main class="page">
+        <div class="page-head">
+            <div>
                 <h1>Inventaire</h1>
-                <a class="bouton" href="ajouter.php">Ajouter un produit <span aria-hidden="true">+</span></a>
+                <p class="chapo">Les produits, leurs quantités et ce qui commence à manquer.</p>
             </div>
-            <p class="chapo">Les produits, leurs quantités, et ce qui commence à manquer.</p>
-        </header>
+            <a class="bouton" href="ajouter.php">Ajouter un produit</a>
+        </div>
 
         <?php if ($ajoute): ?>
             <p class="message" role="status">Produit ajouté à l’inventaire.</p>
@@ -61,7 +64,7 @@ $ajoute = isset($_GET['ajoute']);
         <section class="resume" aria-label="Résumé du stock">
             <div class="resume-item">
                 <span class="resume-label">Références</span>
-                <strong><?= str_pad((string) $references, 2, '0', STR_PAD_LEFT) ?></strong>
+                <strong><?= $references ?></strong>
             </div>
             <div class="resume-item">
                 <span class="resume-label">Unités en stock</span>
@@ -69,50 +72,50 @@ $ajoute = isset($_GET['ajoute']);
             </div>
             <div class="resume-item">
                 <span class="resume-label">Stock faible</span>
-                <strong><?= str_pad((string) $faibles, 2, '0', STR_PAD_LEFT) ?></strong>
+                <strong><?= $faibles ?></strong>
             </div>
             <div class="resume-item<?= $ruptures > 0 ? ' is-alerte' : '' ?>">
                 <span class="resume-label">Ruptures</span>
-                <strong><?= str_pad((string) $ruptures, 2, '0', STR_PAD_LEFT) ?></strong>
+                <strong><?= $ruptures ?></strong>
             </div>
         </section>
 
-        <?php if ($references === 0): ?>
-            <div class="vide">
-                <p>Aucun produit pour l’instant.</p>
-                <a class="lien" href="ajouter.php">Ajouter le premier produit</a>
-            </div>
-        <?php else: ?>
-            <table class="registre">
-                <caption class="sr-only">Liste des produits en stock</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">N°</th>
-                        <th scope="col">Produit</th>
-                        <th scope="col">Quantité</th>
-                        <th scope="col">État</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($produits as $i => $produit): ?>
-                        <?php [$libelle, $classe] = etat((int) $produit['quantite']); ?>
+        <section class="panneau" aria-label="Liste des produits">
+            <?php if ($references === 0): ?>
+                <div class="vide">
+                    <p>Aucun produit pour l’instant.</p>
+                    <a class="lien" href="ajouter.php">Ajouter le premier produit</a>
+                </div>
+            <?php else: ?>
+                <table class="tableau">
+                    <caption class="sr-only">Liste des produits en stock</caption>
+                    <thead>
                         <tr>
-                            <td data-label="N°" class="col-num"><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></td>
-                            <td data-label="Produit" class="col-nom"><?= e($produit['nom']) ?></td>
-                            <td data-label="Quantité" class="col-qte"><?= (int) $produit['quantite'] ?></td>
-                            <td data-label="État" class="col-etat">
-                                <span class="badge badge-<?= $classe ?>"><?= $libelle ?></span>
-                            </td>
+                            <th scope="col">Produit</th>
+                            <th scope="col" class="col-th-qte">Quantité</th>
+                            <th scope="col" class="col-th-etat">État</th>
                         </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
-        <?php endif; ?>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($produits as $produit): ?>
+                            <?php [$libelle, $classe] = etat((int) $produit['quantite']); ?>
+                            <tr>
+                                <td class="col-nom"><?= e($produit['nom']) ?></td>
+                                <td class="col-qte"><?= (int) $produit['quantite'] ?></td>
+                                <td class="col-etat">
+                                    <span class="badge badge-<?= $classe ?>"><?= $libelle ?></span>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            <?php endif; ?>
+        </section>
+    </main>
 
-        <footer class="pied">
-            <span>Projet personnel</span>
-            <span>PHP &amp; MySQL</span>
-        </footer>
-    </div>
+    <footer class="pied">
+        <span>Projet personnel</span>
+        <span>PHP &amp; MySQL</span>
+    </footer>
 </body>
 </html>
